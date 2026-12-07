@@ -186,13 +186,13 @@ importers:
         version: 8.70.0(eslint@9.39.5(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
       vitest:
         specifier: ^4.0.0
-        version: 4.1.11(@types/node@22.20.2)(jsdom@30.0.1)(vite@7.3.6(@types/node@22.20.2)(tsx@4.23.13))
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@22.20.2)(jsdom@30.0.1)(vite@7.3.6(@types/node@22.20.2)(tsx@4.23.13))
 
   apps/server:
     dependencies:
       '@anthropic-ai/sdk':
-        specifier: ^0.125.0
-        version: 0.125.0(zod@4.6.2)
+        specifier: ^1.17.0
+        version: 1.17.0(zod@4.6.2)
       '@bookbinder/layout':
         specifier: workspace:*
         version: link:../../packages/layout
@@ -228,7 +228,7 @@ importers:
         version: 13.0.3
       drizzle-orm:
         specifier: ^0.45.2
-        version: 0.45.2(@types/better-sqlite3@9.6.0)(better-sqlite3@13.0.3)
+        version: 0.45.2(@opentelemetry/api@1.10.0)(@types/better-sqlite3@9.6.0)(better-sqlite3@13.0.3)
       fastify:
         specifier: ^5.12.4
         version: 5.12.4
@@ -292,7 +292,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^4.0.0
-        version: 4.1.11(@types/node@22.20.2)(jsdom@30.0.1)(vite@7.3.6(@types/node@22.20.2)(tsx@4.23.13))
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@22.20.2)(jsdom@30.0.1)(vite@7.3.6(@types/node@22.20.2)(tsx@4.23.13))
 
   apps/web:
     dependencies:
@@ -350,7 +350,7 @@ importers:
         version: 7.3.6(@types/node@22.20.2)(tsx@4.23.13)
       vitest:
         specifier: ^4.0.0
-        version: 4.1.11(@types/node@22.20.2)(jsdom@30.0.1)(vite@7.3.6(@types/node@22.20.2)(tsx@4.23.13))
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@22.20.2)(jsdom@30.0.1)(vite@7.3.6(@types/node@22.20.2)(tsx@4.23.13))
 
   packages/layout:
     dependencies:
@@ -388,7 +388,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^4.0.0
-        version: 4.1.11(@types/node@22.20.2)(jsdom@30.0.1)(vite@7.3.6(@types/node@22.20.2)(tsx@4.23.13))
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@22.20.2)(jsdom@30.0.1)(vite@7.3.6(@types/node@22.20.2)(tsx@4.23.13))
 
   packages/scoring:
     dependencies:
@@ -407,8 +407,8 @@ packages:
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
 
-  '@anthropic-ai/sdk@0.125.0':
-    resolution: {integrity: sha512-Hq5wYlXupzJ9M1Fzqjqa3hObcuigEXVZJqSYDgeZGM3wF4qrNERM5Z1OOAeoT9rlod8awJ3uYyJjbQXp1ckIGg==}
+  '@anthropic-ai/sdk@1.17.0':
+    resolution: {integrity: sha512-5rVmx+2NYKv1UBMyG0kmPsG3IBcxeynpXfQexIZYiWeZZRsE2fP0/S9LQy/yCJ97yVkyj4r3sAheQ0WQHd8NjQ==}
     hasBin: true
     peerDependencies:
       zod: ^3.25.0 || ^4.0.0
@@ -1462,6 +1462,10 @@ packages:
     cpu: [x64]
     os: [linux]
     libc: [glibc]
+
+  '@opentelemetry/api@1.10.0':
+    resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
+    engines: {node: '>=8.0.0'}
 
   '@pdf-lib/standard-fonts@1.0.0':
     resolution: {integrity: sha512-hU30BK9IUN/su0Mn9VdlVKsWBS6GyhVfqjwl1FjZN4TxP6cCw0jP2w7V3Hf5uX7M0AZJ16vey9yE0ny7Sa59ZA==}
@@ -3244,8 +3248,9 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@anthropic-ai/sdk@0.125.0(zod@4.6.2)':
+  '@anthropic-ai/sdk@1.17.0(zod@4.6.2)':
     dependencies:
+      '@opentelemetry/api': 1.10.0
       json-schema-to-ts: 3.1.1
       standardwebhooks: 1.1.1
     optionalDependencies:
@@ -3991,6 +3996,8 @@ snapshots:
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
 
+  '@opentelemetry/api@1.10.0': {}
+
   '@pdf-lib/standard-fonts@1.0.0':
     dependencies:
       pako: 1.0.11
@@ -4550,8 +4557,9 @@ snapshots:
       esbuild: 0.25.12
       tsx: 4.23.13
 
-  drizzle-orm@0.45.2(@types/better-sqlite3@9.6.0)(better-sqlite3@13.0.3):
+  drizzle-orm@0.45.2(@opentelemetry/api@1.10.0)(@types/better-sqlite3@9.6.0)(better-sqlite3@13.0.3):
     optionalDependencies:
+      '@opentelemetry/api': 1.10.0
       '@types/better-sqlite3': 9.6.0
       better-sqlite3: 13.0.3
 
@@ -5593,7 +5601,7 @@ snapshots:
       fsevents: 2.3.3
       tsx: 4.23.13
 
-  vitest@4.1.11(@types/node@22.20.2)(jsdom@30.0.1)(vite@7.3.6(@types/node@22.20.2)(tsx@4.23.13)):
+  vitest@4.1.11(@opentelemetry/api@1.10.0)(@types/node@22.20.2)(jsdom@30.0.1)(vite@7.3.6(@types/node@22.20.2)(tsx@4.23.13)):
     dependencies:
       '@vitest/expect': 4.1.11
       '@vitest/mocker': 4.1.11(vite@7.3.6(@types/node@22.20.2)(tsx@4.23.13))
@@ -5616,6 +5624,7 @@ snapshots:
       vite: 7.3.6(@types/node@22.20.2)(tsx@4.23.13)
       why-is-node-running: 2.3.0
     optionalDependencies:
+      '@opentelemetry/api': 1.10.0
       '@types/node': 22.20.2
       jsdom: 30.0.1
     transitivePeerDependencies:
